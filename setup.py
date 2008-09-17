@@ -80,8 +80,8 @@ try:
     from setuptools import setup
     
     setup_args["zip_safe"] = True
-    setup_args["install_requires"] = ["werkzeug >= 0.3.1", "Mako >= 0.2.2",
-                                      "SQLAlchemy >= 0.4.5"]
+    setup_args["install_requires"] = ["Werkzeug == 0.3.1", "Mako == 0.2.2",
+                                      "SQLAlchemy == 0.4.5"]
 except ImportError:
     from distutils.core import setup
 
