@@ -1,0 +1,88 @@
+#!/usr/bin/env python
+#
+# The MIT License
+#
+# Copyright (c) 2008 Heikki Toivonen <My first name at heikkitoivonen.net>
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in
+# all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+# THE SOFTWARE.
+
+
+long_desc = """\
+Solu
+====
+
+Solu is a simple web application meant for making it easy to
+find colleagues, meeting rooms and other resources in an office. It has a self
+service model without any authentication or permission checks, where anyone
+can find and update any resource's information. 
+
+The name "Solu" comes from  "Self-service Office Locator and Updater". It
+is also a word in the Finnish language and means "cell" (biology).
+
+BUILD
+-----
+
+- make sure you update the version number in setup.py and
+  src/solu/__init__.py
+- python setup.py bdist_egg
+- remember to edit setup.cfg as needed for releases
+
+INSTALL
+-------
+
+- easy_install <path to egg, or svn url, etc>
+- (OR if you don't have setuptools installed: python setup.py install)
+
+DEPLOY
+------
+
+- You need a map of the office in PNG format
+- Since this is a Werkzeug application read more on deployment here:
+  http://werkzeug.pocoo.org/
+"""
+
+setup_args = {
+    "name": "solu",
+    "version": "0.1",
+    "platforms": ["any"],
+    "description": "Self-service Office Locator and Updater",
+    "long_description": long_desc,
+    "author": "Heikki Toivonen",
+    "author_email": "My first name at heikkitoivonen.net",
+    "url": "http://www.heikkitoivonen.net/solu/",
+    "license": "The MIT License",
+    "packages": ["solu"],
+    "classifiers": [
+        "Development Status :: 3 - Alpha",
+        "License :: OSI Approved :: MIT License",
+        "Operating System :: OS Independent",
+        "Programming Language :: Python",
+    ], 
+}
+
+try:
+    from setuptools import setup
+    
+    setup_args["zip_safe"] = True
+    setup_args["install_requires"] = ["werkzeug >= 0.3.1", "Mako >= 0.2.2",
+                                      "SQLAlchemy >= 0.4.5"]
+except ImportError:
+    from distutils.core import setup
+
+setup(**setup_args)
