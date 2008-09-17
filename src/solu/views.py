@@ -27,41 +27,40 @@ from shorty.utils import session, render_template, expose, validate_url, \
 from solu.models import Resource
 
 @expose('/')
-def new(request):
-    error = url = ''
-    if request.method == 'POST':
-        url = request.form.get('url')
-        alias = request.form.get('alias')
-        if not validate_url(url):
-            error = "I'm sorry but you cannot shorten this URL."
-        elif alias:
-            if len(alias) > 140:
-                error = 'Your alias is too long'
-            elif '/' in alias:
-                error = 'Your alias might not include a slash'
-            elif URL.query.get(alias):
-                error = 'The alias you have requested exists already'
-        if not error:
-            uid = URL(url, 'private' not in request.form, alias).uid
-            session.commit()
-            return redirect(url_for('display', uid=uid))
-    return render_template('new.html', error=error, url=url)
+def index(request):
+    """Home page, from which to search."""
+    return render_template('index.html')
 
-@expose('/display/<uid>')
-def display(request, uid):
-    url = URL.query.get(uid)
-    if not url:
+@expose('/search_results')
+def search_results(request):
+    """Show search results."""
+    return render_template('search_results.html')
+
+@expose('/edit/<uid>')
+def edit(request, uid):
+    """Edit resource's information, including location."""
+    resource = Resource.query.get(uid)
+    if not resource:
         raise NotFound()
-    return render_template('display.html', url=url)
+    return render_template('edit.html', resource=resource)
 
-@expose('/u/<uid>')
-def link(request, uid):
-    url = URL.query.get(uid)
-    if not url:
+@expose('/add')
+def add(request):
+    """Add a new resource with location."""
+    return render_template('add.html')
+
+@expose('/show/<uid>')
+def show(request, uid):
+    """Show information and location of an existing resource."""
+    resource = Resource.query.get(uid)
+    if not resource:
         raise NotFound()
-    return redirect(url.target, 301)
+    return render_template('show.html', resource=resource)
 
-@expose('/list/', defaults={'page': 1})
-@expose('/list/<int:page>')
-def list(request, page):
-    pass
+@expose('/delete/<uid>')
+def delete(request, uid):
+    """Delete a resource."""
+    resource = Resource.query.get(uid)
+    if not resource:
+        raise NotFound()
+    return render_template('delete.html', resource=resource)

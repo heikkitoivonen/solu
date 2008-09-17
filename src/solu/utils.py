@@ -43,3 +43,12 @@ def expose(rule, **kw):
 
 def url_for(endpoint, _external=False, **values):
     return local.url_adapter.build(endpoint, values, force_external=_external)
+
+# calculate the path of the folder this file is in, the application will
+# look for templates in that path
+root_path = path.abspath(path.dirname(__file__))
+
+# create a mako template loader for that folder and set the default input
+# encoding to utf-8
+template_lookup = TemplateLookup(directories=[path.join(root_path, 'templates')],
+                                 input_encoding='utf-8')
