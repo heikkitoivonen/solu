@@ -24,8 +24,9 @@ from os import path
 
 from sqlalchemy import MetaData
 from sqlalchemy.orm import create_session, scoped_session
-from werkzeug import Local, LocalManager
+from werkzeug import Local, LocalManager, Response
 from werkzeug.routing import Map, Rule
+from mako.lookup import TemplateLookup
 
 local = Local()
 local_manager = LocalManager([local])
@@ -54,3 +55,7 @@ root_path = path.abspath(path.dirname(__file__))
 # encoding to utf-8
 template_lookup = TemplateLookup(directories=[path.join(root_path, 'templates')],
                                  input_encoding='utf-8')
+
+def render_template(template, **context):
+    return Response(template_lookup.get_template(template).render_unicode(**context),
+                    mimetype='text/html')

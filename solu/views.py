@@ -22,7 +22,7 @@
 
 from werkzeug import redirect
 from werkzeug.exceptions import NotFound
-from shorty.utils import session, render_template, expose, validate_url, \
+from solu.utils import session, render_template, expose, \
      url_for
 from solu.models import Resource
 

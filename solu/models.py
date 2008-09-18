@@ -21,8 +21,8 @@
 # THE SOFTWARE.
 
 from datetime import datetime
-from sqlalchemy import Table, Column, String, Boolean, DateTime
-from solu.utils import session, metadata, url_for, get_random_uid
+from sqlalchemy import Table, Column, String, Unicode, Boolean, DateTime, Integer
+from solu.utils import session, metadata, url_for
 
 resource_table = Table('resources', metadata,
     Column('uid', String(140), primary_key=True),
@@ -33,5 +33,6 @@ resource_table = Table('resources', metadata,
     Column('y', Integer),
 )
 
+class Resource(object): pass
 
 session.mapper(Resource, resource_table)
