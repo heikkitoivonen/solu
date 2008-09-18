@@ -25,7 +25,7 @@
 from werkzeug import script
 
 def make_app():
-    from solu.application import Shorty
+    from solu.application import Solu
     return Solu('sqlite:////tmp/solu.db')
 
 def make_shell():

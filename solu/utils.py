@@ -20,6 +20,8 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
+from os import path
+
 from sqlalchemy import MetaData
 from sqlalchemy.orm import create_session, scoped_session
 from werkzeug import Local, LocalManager

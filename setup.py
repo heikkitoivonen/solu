@@ -39,7 +39,7 @@ BUILD
 -----
 
 - make sure you update the version number in setup.py and
-  src/solu/__init__.py
+  solu/__init__.py
 - python setup.py bdist_egg
 - remember to edit setup.cfg as needed for releases
 
@@ -73,16 +73,19 @@ setup_args = {
         "License :: OSI Approved :: MIT License",
         "Operating System :: OS Independent",
         "Programming Language :: Python",
-    ], 
+    ],
+    "zip_safe": True,
+    "entry_points": {
+        "console_scripts": [
+            "solu = solu.manage:run_app",
+        ]
+    },
+    "install_requires": ["Werkzeug == 0.3.1", "Mako == 0.2.2",
+                         "SQLAlchemy == 0.4.5"],
 }
 
-try:
-    from setuptools import setup
-    
-    setup_args["zip_safe"] = True
-    setup_args["install_requires"] = ["Werkzeug == 0.3.1", "Mako == 0.2.2",
-                                      "SQLAlchemy == 0.4.5"]
-except ImportError:
-    from distutils.core import setup
+import ez_setup
+ez_setup.use_setuptools()
+from setuptools import setup
 
 setup(**setup_args)
