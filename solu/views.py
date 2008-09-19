@@ -49,7 +49,7 @@ def edit(request, rid):
     resource = Resource.query.get(rid)
     if not resource:
         raise NotFound()
-    if request.method == 'PUT':
+    if request.method == 'POST':
         name = request.form.get('name')
         x = request.form.get('x')
         y = request.form.get('y')
@@ -61,7 +61,7 @@ def edit(request, rid):
         resource.x = int(x, 10)
         resource.y = int(y, 10)
         session.commit()
-        return redirect(url_for('show'), rid=rid)
+        return redirect(url_for('show', rid=resource.resource_id))
     return render_template('edit.html', resource=resource, title="Edit")
 
 @expose('/add')
@@ -95,10 +95,9 @@ def show(request, rid):
 def delete(request, rid):
     """Delete a resource."""
     resource = Resource.query.get(rid)
-    import pdb;pdb.set_trace()
     if not resource:
         raise NotFound()
-    if request.method == 'DELETE':
+    if request.method == 'POST':
         if request.form.get('name') != resource.name:
             raise BadRequest()
         session.delete(resource)

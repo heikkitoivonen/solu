@@ -5,13 +5,13 @@
 <fieldset>
 <legend>Delete</legend>
 
-<form action="" method="delete">
+<form action="" method="post">
 
 <p>Name: ${resource.name|h}</p>
 <p>Email: ${resource.email|h}</p>
 <p>IM: ${resource.im|h}</p>
 
-<img src="${url_for('static', file='samplemap.png')}"><!-- XXX hardcoded map -->
+<%include file="/map.html" />
 
 <p class="mandatory">
 <label for="name">Name:</label>
@@ -23,3 +23,13 @@
 </form>
 
 </fieldset>
+
+<script type="text/javascript">
+$(document).ready(function() {
+
+$("#crosshair").animate({top: ${resource.y-632},
+                         left: ${resource.x-32}},
+                        1000);
+
+});
+</script>
