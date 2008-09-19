@@ -26,41 +26,42 @@ from solu.utils import session, render_template, expose, \
      url_for
 from solu.models import Resource
 
+
 @expose('/')
 def index(request):
     """Home page, from which to search."""
-    return render_template('index.html')
+    return render_template('index.html', title="Home")
 
 @expose('/search_results')
 def search_results(request):
     """Show search results."""
-    return render_template('search_results.html')
+    return render_template('search_results.html', title="Search Results")
 
-@expose('/edit/<uid>')
-def edit(request, uid):
+@expose('/edit/<rid>')
+def edit(request, rid):
     """Edit resource's information, including location."""
-    resource = Resource.query.get(uid)
+    resource = Resource.query.get(rid)
     if not resource:
         raise NotFound()
-    return render_template('edit.html', resource=resource)
+    return render_template('edit.html', resource=resource, title="Edit")
 
 @expose('/add')
 def add(request):
     """Add a new resource with location."""
-    return render_template('add.html')
+    return render_template('add.html', title="Add")
 
-@expose('/show/<uid>')
-def show(request, uid):
+@expose('/show/<rid>')
+def show(request, rid):
     """Show information and location of an existing resource."""
-    resource = Resource.query.get(uid)
+    resource = Resource.query.get(rid)
     if not resource:
         raise NotFound()
-    return render_template('show.html', resource=resource)
+    return render_template('show.html', resource=resource, title="Show")
 
-@expose('/delete/<uid>')
-def delete(request, uid):
+@expose('/delete/<rid>')
+def delete(request, rid):
     """Delete a resource."""
-    resource = Resource.query.get(uid)
+    resource = Resource.query.get(rid)
     if not resource:
         raise NotFound()
-    return render_template('delete.html', resource=resource)
+    return render_template('delete.html', resource=resource, title="Delete")
