@@ -50,11 +50,16 @@ def edit(request, rid):
     if not resource:
         raise NotFound()
     if request.method == 'PUT':
-        resource.name = request.form.get('name')
+        name = request.form.get('name')
+        x = request.form.get('x')
+        y = request.form.get('y')
+        if not name or not x or not y:
+            raise BadRequest()
+        resource.name = name
         resource.email = request.form.get('email')
         resource.im = request.form.get('im')
-        resource.x = int(request.form.get('x'), 10)
-        resource.y = int(request.form.get('y'), 10)
+        resource.x = int(x, 10)
+        resource.y = int(y, 10)
         session.commit()
         return redirect(url_for('show'), rid=rid)
     return render_template('edit.html', resource=resource, title="Edit")
@@ -63,11 +68,16 @@ def edit(request, rid):
 def add(request):
     """Add a new resource with location."""
     if request.method == 'POST':
-        resource = Resource(request.form.get('name'),
+        name = request.form.get('name')
+        x = request.form.get('x')
+        y = request.form.get('y')
+        if not name or not x or not y:
+            raise BadRequest()
+        resource = Resource(name,
                             request.form.get('email'),
                             request.form.get('im'),
-                            request.form.get('x'),
-                            request.form.get('y')
+                            int(x, 10),
+                            int(y, 10)
         )
         session.commit()
         return redirect(url_for('show', rid=resource.resource_id))

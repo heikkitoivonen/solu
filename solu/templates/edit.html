@@ -9,22 +9,43 @@
 
 <p class="mandatory">
 <label for="name">Name:</label>
-<input type="text" name="name" size="50" maxsize="255">${resource.name|h}</input>
+<input type="text" name="name" size="50" maxsize="255" value="${resource.name|h}"></input>
 </p>
 
 <p>
 <label for="email">Email:</label>
-<input type="text" name="email" size="50" maxsize="255">${resource.email|h}</input>
+<input type="text" name="email" size="50" maxsize="255" value="${resource.email|h}"></input>
 </p>
 
 <p><label for="im">IM:</label>
-<input type="text" name="im" size="50" maxsize="255">${resource.im|h}</input>
+<input type="text" name="im" size="50" maxsize="255" value="${resource.im|h}"></input>
 </p>
 
-<img src="${url_for('static', file='samplemap.png'}"><!-- XXX hardcoded map -->
+<input id="x" name="x" type="hidden" value="${resource.x}" />
+<input id="y" name="y" type="hidden" value="${resource.y}" />
+
+<%include file="/map.html" />
 
 <input type="submit"></input>
 
 </form>
 
 </fieldset>
+
+<script type="text/javascript">
+$(document).ready(function() {
+
+$("#crosshair").animate({top: ${resource.y-632},
+                         left: ${resource.x-32}},
+                        1000);
+
+
+$("#crosshair").draggable({containment: $("#map"),
+                           stop: function(event, ui) {
+    $("#x").attr("value", event.pageX - $("#map").attr("offsetLeft"));
+    $("#y").attr("value", event.pageY - $("#map").attr("offsetTop"));
+}  
+});
+
+});
+</script>

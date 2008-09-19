@@ -6,9 +6,19 @@
 <p>Email: ${resource.email|h}</p>
 <p>IM: ${resource.im|h}</p>
 
-<img src="${url_for('static', file='samplemap.png')}"><!-- XXX hardcoded map -->
+<%include file="/map.html" />
 
 <p>
 <a href="${url_for('edit', rid=resource.resource_id)}">Edit</a>
 <a href="${url_for('delete', rid=resource.resource_id)}">Delete</a>
 </p>
+
+<script type="text/javascript">
+$(document).ready(function() {
+
+$("#crosshair").animate({top: ${resource.y-632},
+                         left: ${resource.x-32}},
+                        1000);
+
+});
+</script>

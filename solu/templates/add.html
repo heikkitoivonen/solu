@@ -22,11 +22,7 @@
 <input id="x" name="x" type="hidden" value="32" />
 <input id="y" name="y" type="hidden" value="32" />
 
-<img id="map" width="800" height="600" src="${url_for('static', file='samplemap.png')}"><!-- XXX hardcoded map -->
-
-<div id="crosshair">
-<img src="${url_for('static', file='crosshair.png')}">
-</div>
+<%include file="/map.html" />
 
 <p>
 <input type="submit"></input>
