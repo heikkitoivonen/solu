@@ -21,9 +21,9 @@
 # THE SOFTWARE.
 
 from werkzeug import redirect
-from werkzeug.exceptions import NotFound
+from werkzeug.exceptions import NotFound, BadRequest
 from solu.utils import session, render_template, expose, \
-     url_for, Pagination
+     url_for, Pagination, session
 from solu.models import Resource
 
 
@@ -36,7 +36,7 @@ def index(request):
 @expose('/search_results/<int:page>')
 def search_results(request, page):
     """Show search results."""
-    query = URL.query.filter_by(public=True)
+    query = Resource.query.filter_by(public=True)
     pagination = Pagination(query, 10, page, 'search_results')
     if pagination.page > 1 and not pagination.entries:
         raise NotFound()
@@ -49,11 +49,28 @@ def edit(request, rid):
     resource = Resource.query.get(rid)
     if not resource:
         raise NotFound()
+    if request.method == 'PUT':
+        resource.name = request.form.get('name')
+        resource.email = request.form.get('email')
+        resource.im = request.form.get('im')
+        resource.x = int(request.form.get('x'), 10)
+        resource.y = int(request.form.get('y'), 10)
+        session.commit()
+        return redirect(url_for('show'), rid=rid)
     return render_template('edit.html', resource=resource, title="Edit")
 
 @expose('/add')
 def add(request):
     """Add a new resource with location."""
+    if request.method == 'POST':
+        resource = Resource(request.form.get('name'),
+                            request.form.get('email'),
+                            request.form.get('im'),
+                            request.form.get('x'),
+                            request.form.get('y')
+        )
+        session.commit()
+        return redirect(url_for('show', rid=resource.resource_id))
     return render_template('add.html', title="Add")
 
 @expose('/show/<rid>')
@@ -68,6 +85,13 @@ def show(request, rid):
 def delete(request, rid):
     """Delete a resource."""
     resource = Resource.query.get(rid)
+    import pdb;pdb.set_trace()
     if not resource:
         raise NotFound()
+    if request.method == 'DELETE':
+        if request.form.get('name') != resource.name:
+            raise BadRequest()
+        session.delete(resource)
+        session.commit()
+        return redirect('/')
     return render_template('delete.html', resource=resource, title="Delete")

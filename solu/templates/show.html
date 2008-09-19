@@ -6,9 +6,9 @@
 <p>Email: ${resource.email|h}</p>
 <p>IM: ${resource.im|h}</p>
 
-<img src="${url_for('static', file='samplemap.png')}">
+<img src="${url_for('static', file='samplemap.png')}"><!-- XXX hardcoded map -->
 
 <p>
-<button>Edit</button>
-<button>Delete</button>
+<a href="${url_for('edit', rid=resource.resource_id)}">Edit</a>
+<a href="${url_for('delete', rid=resource.resource_id)}">Delete</a>
 </p>

@@ -19,10 +19,32 @@
 <input type="text" name="im" size="50" maxsize="255"></input>
 </p>
 
-<img src="${url_for('static', file=mapfile}">
+<input id="x" name="x" type="hidden" value="32" />
+<input id="y" name="y" type="hidden" value="32" />
 
+<img id="map" width="800" height="600" src="${url_for('static', file='samplemap.png')}"><!-- XXX hardcoded map -->
+
+<div id="crosshair">
+<img src="${url_for('static', file='crosshair.png')}">
+</div>
+
+<p>
 <input type="submit"></input>
+</p>
 
 </form>
 
 </fieldset>
+
+<script type="text/javascript">
+$(document).ready(function() {
+
+$("#crosshair").draggable({containment: $("#map"),
+	                       stop: function(event, ui) {
+    $("#x").attr("value", event.pageX - $("#map").attr("offsetLeft"));
+    $("#y").attr("value", event.pageY - $("#map").attr("offsetTop"));
+}  
+});
+
+});
+</script>

@@ -29,3 +29,11 @@
 .mandatory input[type="text"] {
   border: 3px solid blue; 
 }
+
+#crosshair {
+  position: relative;
+  top: -600px;
+  left: 0px;
+  width: 64px;
+  height: 64px;
+}
