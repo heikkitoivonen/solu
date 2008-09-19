@@ -7,7 +7,7 @@
     <link rel="shortcut icon" href="${url_for('static', file='favicon.ico')}" type="image/x-icon" />
   </head>
   <body>
-    <h1>Solu: ${title|h} ${self.subtitle()|h}</h1>
+    <h1><a href="/">Solu</a>: ${title|h} ${self.subtitle()|h}</h1>
     ${self.body()}
   </body>
   <script type="text/javascript" src="${url_for('static', file='jquery-1.2.6.min.js')}"></script>

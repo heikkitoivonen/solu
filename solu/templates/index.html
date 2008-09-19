@@ -1,1 +1,34 @@
 <%inherit file="/base.html" />
+
+<p>Solu is a web application meant for making it easy to
+find colleagues, meeting rooms and other resources in an office. It has a self
+service model without any authentication or permission checks, where anyone
+can find and update any resource's information.</p> 
+
+<p>The name "Solu" comes from  "Self-service Office Locator and Updater". It
+is also a word in the Finnish language and means "cell" (biology).</p>
+
+<fieldset>
+<legend>Find</legend>
+
+<form action="search_results" method="post">
+
+<p class="mandatory">
+<label for="name">Name:</label>
+<input type="text" name="name" size="50" maxsize="255"></input>
+</p>
+
+<p>
+<label for="email">Email:</label>
+<input type="text" name="email" size="50" maxsize="255"></input>
+</p>
+
+<p><label for="im">IM:</label>
+<input type="text" name="im" size="50" maxsize="255"></input>
+</p>
+
+<input type="submit"></input>
+
+</form>
+
+</fieldset>

@@ -1,3 +1,25 @@
 <%inherit file="/base.html" />
 
 <%def name="subtitle()">${resource.name|h}</%def>
+
+<fieldset>
+<legend>Delete</legend>
+
+<form action="" method="delete">
+
+<p>Name: ${resource.name|h}</p>
+<p>Email: ${resource.email|h}</p>
+<p>IM: ${resource.im|h}</p>
+
+<img src="${url_for('static', file=mapfile}">
+
+<p class="mandatory">
+<label for="name">Name:</label>
+<input type="text" name="name" size="50" maxsize="255"></input>
+</p>
+
+<input type="submit"></input>
+
+</form>
+
+</fieldset>

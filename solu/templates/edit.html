@@ -1,3 +1,30 @@
 <%inherit file="/base.html" />
 
 <%def name="subtitle()">${resource.name|h}</%def>
+
+<fieldset>
+<legend>Edit</legend>
+
+<form action="" method="put">
+
+<p class="mandatory">
+<label for="name">Name:</label>
+<input type="text" name="name" size="50" maxsize="255">${resource.name|h}</input>
+</p>
+
+<p>
+<label for="email">Email:</label>
+<input type="text" name="email" size="50" maxsize="255">${resource.email|h}</input>
+</p>
+
+<p><label for="im">IM:</label>
+<input type="text" name="im" size="50" maxsize="255">${resource.im|h}</input>
+</p>
+
+<img src="${url_for('static', file=mapfile}">
+
+<input type="submit"></input>
+
+</form>
+
+</fieldset>

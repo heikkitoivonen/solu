@@ -1,3 +1,9 @@
 <%inherit file="/base.html" />
 
 <%def name="subtitle()">${resource.name|h}</%def>
+
+<p>Name: ${resource.name|h}</p>
+<p>Email: ${resource.email|h}</p>
+<p>IM: ${resource.im|h}</p>
+
+<img src="${url_for('static', file=mapfile}">
