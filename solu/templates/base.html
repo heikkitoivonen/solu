@@ -3,13 +3,15 @@
 <html>
   <head>
     <title>Solu: ${title|h} ${self.subtitle()|h}</title>
-    <script type="text/javascript" src="${url_for('static', file='jquery-1.2.6.min.js')}"></script>
-    <script type="text/javascript" src="${url_for('static', file='jquery-ui-personalized-1.5.2.min.js')}"></script>
+    <link rel="stylesheet" type="text/css" href="${url_for('static', file='site.css')}" />
+    <link rel="shortcut icon" href="${url_for('static', file='favicon.ico')}" type="image/x-icon" />
   </head>
   <body>
     <h1>Solu: ${title|h} ${self.subtitle()|h}</h1>
     ${self.body()}
   </body>
+  <script type="text/javascript" src="${url_for('static', file='jquery-1.2.6.min.js')}"></script>
+  <script type="text/javascript" src="${url_for('static', file='jquery-ui-personalized-1.5.2.min.js')}"></script>
 </html>
 
 <%def name="subtitle()"></%def>
