@@ -35,8 +35,9 @@ class Solu(object):
         local.application = self
         self.database_engine = create_engine(db_uri, convert_unicode=True)
 
-    def init_database(self):
+    def init_database(self, mappath):
         metadata.create_all(self.database_engine)
+        # XXX read map file, store it in maps table
 
     def __call__(self, environ, start_response):
         local.application = self

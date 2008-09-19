@@ -26,17 +26,22 @@ from werkzeug import script
 
 def make_app():
     from solu.application import Solu
-    return Solu('sqlite:////tmp/solu.db')
+    return Solu('sqlite:///solu.db')
 
 def make_shell():
     from solu import models, utils
     application = make_app()
     return locals()
 
+def initdb():
+    """Initialize the SQLite database solu.db in the current directory, loading
+    the map file named map.png from the current directory."""
+    make_app().init_database('./map.png')
+
 def run_app():
     action_runserver = script.make_runserver(make_app, use_reloader=True)
     action_shell = script.make_shell(make_shell)
-    action_initdb = lambda: make_app().init_database()
+    action_initdb = initdb 
     
     script.run()
 

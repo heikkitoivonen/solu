@@ -21,18 +21,26 @@
 # THE SOFTWARE.
 
 from datetime import datetime
-from sqlalchemy import Table, Column, String, Unicode, Boolean, DateTime, Integer
+from sqlalchemy import Table, Column, String, Unicode, Boolean, DateTime, Integer, ForeignKey
 from solu.utils import session, metadata, url_for
 
 resource_table = Table('resources', metadata,
-    Column('uid', String(140), primary_key=True),
-    Column('name', Unicode),
-    Column('email', Unicode),
-    Column('im', Unicode),
+    Column('resource_id', Integer, primary_key=True),
+    Column('name', Unicode(100)),
+    Column('email', Unicode(100)),
+    Column('im', Unicode(100)),
     Column('x', Integer),
     Column('y', Integer),
+    Column('map_id', Integer, ForeignKey('maps.map_id'))
+)
+
+map_table = Table('maps', metadata,
+    Column('map_id', Integer, primary_key=True),
+    Column('image', Boolean) # XXX
 )
 
 class Resource(object): pass
+class Map(object): pass
 
 session.mapper(Resource, resource_table)
+session.mapper(Map, map_table)
