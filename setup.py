@@ -53,9 +53,10 @@ INSTALL
 DEPLOY
 ------
 
-- Create an image file of the office layout (map), for example ./map.png
-- Create the database and load the office map:
-  solu initdb --url="sqlite:///solu.db" --map=./map.png
+- Create an image file of the office layout (map), for example map.png and
+  put it in the <solu install location>/static directory
+- Create the database and write settings to ini file:
+  solu deploy --url="sqlite:///solu.db" --map=static/map.png
 - Either serve with Werkzeug's webserver, for example:
   solu runserver localhost 8080
 - Or create a WSGI configuration file that gets invoked with your favorite
