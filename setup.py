@@ -47,14 +47,22 @@ INSTALL
 -------
 
 - easy_install <path to egg, or svn url, etc>
-- (OR if you don't have setuptools installed: python setup.py install)
+- (OR if you don't have setuptools installed, download the sources and then:
+  python setup.py install)
 
 DEPLOY
 ------
 
-- You need a map of the office in PNG format
-- Since this is a Werkzeug application read more on deployment here:
-  http://werkzeug.pocoo.org/
+- Create an image file of the office layout (map), for example ./map.png
+- Create the database and load the office map:
+  solu initdb --url="sqlite:///solu.db" --map=./map.png
+- Either serve with Werkzeug's webserver, for example:
+  solu runserver localhost 8080
+- Or create a WSGI configuration file that gets invoked with your favorite
+  WSGI gateway. Sample configuration:
+  from solu.application import Solu
+  application = Solu('/path/to/deploy.ini')
+
 """
 
 setup_args = {
@@ -74,14 +82,15 @@ setup_args = {
         "Operating System :: OS Independent",
         "Programming Language :: Python",
     ],
-    "zip_safe": True,
+    "zip_safe": False,
+    "include_package_data": True,
     "entry_points": {
         "console_scripts": [
             "solu = solu.manage:run_app",
         ]
     },
     "install_requires": ["Werkzeug == 0.3.1", "Mako == 0.2.2",
-                         "SQLAlchemy == 0.4.5"],
+                         "SQLAlchemy == 0.4.5", "ConfigObj >= 4.4.0"],
 }
 
 import ez_setup

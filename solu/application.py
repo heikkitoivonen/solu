@@ -20,26 +20,35 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
+import os
+
+from configobj import ConfigObj
 from sqlalchemy import create_engine
-from werkzeug import Request, ClosingIterator
+from werkzeug import Request, ClosingIterator, SharedDataMiddleware
 from werkzeug.exceptions import HTTPException
 
-from solu.utils import session, metadata, local, local_manager, url_map
+from solu.utils import session, metadata, local, local_manager, url_map, STATIC_PATH
 from solu import views
 import solu.models
 
 
 class Solu(object):
 
-    def __init__(self, db_uri):
+    def __init__(self, inifile='./deploy.ini'):
         local.application = self
-        self.database_engine = create_engine(db_uri, convert_unicode=True)
+        config = ConfigObj(inifile)
+        self.database_engine = create_engine(config['dburi'],
+                                             convert_unicode=True)
+        self.dispatch = SharedDataMiddleware(self.dispatch,
+                                             {
+                                              '/static':  STATIC_PATH
+                                             })
 
-    def init_database(self, mappath):
+
+    def init_database(self):
         metadata.create_all(self.database_engine)
-        # XXX read map file, store it in maps table
 
-    def __call__(self, environ, start_response):
+    def dispatch(self, environ, start_response):
         local.application = self
         request = Request(environ)
         local.url_adapter = adapter = url_map.bind_to_environ(environ)
@@ -51,3 +60,6 @@ class Solu(object):
             response = e
         return ClosingIterator(response(environ, start_response),
                                [session.remove, local_manager.cleanup])
+
+    def __call__(self, environ, start_response):
+        return self.dispatch(environ, start_response)

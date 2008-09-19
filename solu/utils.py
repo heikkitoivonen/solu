@@ -36,7 +36,7 @@ metadata = MetaData()
 session = scoped_session(lambda: create_session(application.database_engine,
                          transactional=True), local_manager.get_ident)
 
-url_map = Map()
+url_map = Map([Rule('/static/<file>', endpoint='static', build_only=True)])
 def expose(rule, **kw):
     def decorate(f):
         kw['endpoint'] = f.__name__
@@ -50,6 +50,9 @@ def url_for(endpoint, _external=False, **values):
 # calculate the path of the folder this file is in, the application will
 # look for templates in that path
 root_path = path.abspath(path.dirname(__file__))
+
+# and calculate the static path as well
+STATIC_PATH = path.join(root_path, 'static')
 
 # create a mako template loader for that folder and set the default input
 # encoding to utf-8

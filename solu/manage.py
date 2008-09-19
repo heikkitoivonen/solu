@@ -22,26 +22,34 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
+from configobj import ConfigObj
 from werkzeug import script
 
 def make_app():
     from solu.application import Solu
-    return Solu('sqlite:///solu.db')
+    return Solu()
 
 def make_shell():
     from solu import models, utils
     application = make_app()
     return locals()
 
-def initdb():
-    """Initialize the SQLite database solu.db in the current directory, loading
-    the map file named map.png from the current directory."""
-    make_app().init_database('./map.png')
+def deploy(dburi='sqlite:///solu.db', mapfile='static/samplemap.png',
+           inifile='./deploy.ini'):
+    """Deploy the application. This means creating the database and writing
+    the deploy.ini file in the current directory with all needed settings to
+    run the application."""
+    config = ConfigObj(inifile)
+    config['dburi'] = dburi
+    config['map'] = mapfile
+    config.write()
+    
+    make_app().init_database()
 
 def run_app():
     action_runserver = script.make_runserver(make_app, use_reloader=True)
     action_shell = script.make_shell(make_shell)
-    action_initdb = initdb 
+    action_deploy = deploy 
     
     script.run()
 
