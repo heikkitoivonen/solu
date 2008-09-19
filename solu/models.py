@@ -32,6 +32,20 @@ resource_table = Table('resources', metadata,
     Column('y', Integer, nullable=False)
 )
 
-class Resource(object): pass
+class Resource(object):
+    
+    def __init__(self, name, email, im, x, y):
+        self.name = name
+        self.email = email
+        self.im = im
+        self.x = x
+        self.y = y
+
+    def __repr__(self):
+        return '<Resource (%(rid)d: %(name)s <%(email)s> IM:%(im)s (%(x)d, %(y)d))>' % {
+            'rid': self.resource_id,
+            'name': self.name, 'email': self.email, 'im': self.im,
+            'x': self.x, 'y': self.y}
+
 
 session.mapper(Resource, resource_table)

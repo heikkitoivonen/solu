@@ -23,7 +23,7 @@
 from werkzeug import redirect
 from werkzeug.exceptions import NotFound
 from solu.utils import session, render_template, expose, \
-     url_for
+     url_for, Pagination
 from solu.models import Resource
 
 
@@ -32,10 +32,16 @@ def index(request):
     """Home page, from which to search."""
     return render_template('index.html', title="Home")
 
-@expose('/search_results')
-def search_results(request):
+@expose('/search_results/', defaults={'page': 1})
+@expose('/search_results/<int:page>')
+def search_results(request, page):
     """Show search results."""
-    return render_template('search_results.html', title="Search Results")
+    query = URL.query.filter_by(public=True)
+    pagination = Pagination(query, 10, page, 'search_results')
+    if pagination.page > 1 and not pagination.entries:
+        raise NotFound()
+    return render_template('search_results.html', pagination=pagination,
+                           title="Search Results")
 
 @expose('/edit/<rid>')
 def edit(request, rid):

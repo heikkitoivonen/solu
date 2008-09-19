@@ -24,7 +24,7 @@ from os import path
 
 from sqlalchemy import MetaData
 from sqlalchemy.orm import create_session, scoped_session
-from werkzeug import Local, LocalManager, Response
+from werkzeug import Local, LocalManager, Response, cached_property
 from werkzeug.routing import Map, Rule
 from mako.lookup import TemplateLookup
 
@@ -63,3 +63,27 @@ def render_template(template, **context):
     context['url_for'] = url_for
     return Response(template_lookup.get_template(template).render_unicode(**context),
                     mimetype='text/html')
+
+
+class Pagination(object):
+
+    def __init__(self, query, per_page, page, endpoint):
+        self.query = query
+        self.per_page = per_page
+        self.page = page
+        self.endpoint = endpoint
+
+    @cached_property
+    def count(self):
+        return self.query.count()
+
+    @cached_property
+    def entries(self):
+        return self.query.offset((self.page - 1) * self.per_page) \
+                         .limit(self.per_page).all()
+
+    has_previous = property(lambda x: x.page > 1)
+    has_next = property(lambda x: x.page < x.pages)
+    previous = property(lambda x: url_for(x.endpoint, page=x.page - 1))
+    next = property(lambda x: url_for(x.endpoint, page=x.page + 1))
+    pages = property(lambda x: max(0, x.count - 1) // x.per_page + 1)
