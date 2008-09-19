@@ -60,5 +60,6 @@ template_lookup = TemplateLookup(directories=[path.join(root_path, 'templates')]
                                  input_encoding='utf-8')
 
 def render_template(template, **context):
+    context['url_for'] = url_for
     return Response(template_lookup.get_template(template).render_unicode(**context),
                     mimetype='text/html')

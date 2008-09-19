@@ -35,13 +35,14 @@ def make_shell():
     return locals()
 
 def deploy(dburi='sqlite:///solu.db', mapfile='static/samplemap.png',
-           inifile='./deploy.ini'):
+           inifile='./deploy.ini', datadir='./data'):
     """Deploy the application. This means creating the database and writing
     the deploy.ini file in the current directory with all needed settings to
     run the application."""
     config = ConfigObj(inifile)
     config['dburi'] = dburi
     config['map'] = mapfile
+    config['data'] = datadir
     config.write()
     
     make_app().init_database()
