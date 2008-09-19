@@ -1,5 +1,29 @@
 <%inherit file="/base.html" />
 
-<!-- List all matches, make name into show link -->
+  <ul>
+% if pagination.entries:
+% for resource in pagination.entries:
+    <li><a href="${url_for('show', rid=resource.resource_id)}">${resource.name}</a> &lt;${resource.email}> IM: ${resource.im}</li>
+% endfor
+% else:
+    <li>Nothing found</li>
+% endif
+  </ul>
+  <div class="pagination">
 
-<button>Add</button>
+% if pagination.has_previous:
+    <a href="${pagination.previous}">&laquo; Previous</a>
+% else:
+    <span class="inactive">&laquo; Previous</span>
+% endif
+    | ${pagination.page} |
+% if pagination.has_next:
+    <a href="${pagination.next}">Next &raquo;</a>
+% else:
+    <span class="inactive">Next &raquo;</span>
+% endif
+  </div>
+
+<p>
+<a href="${url_for('add')}">Add</a>
+</p>

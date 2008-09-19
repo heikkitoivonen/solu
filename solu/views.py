@@ -36,7 +36,10 @@ def index(request):
 @expose('/search_results/<int:page>')
 def search_results(request, page):
     """Show search results."""
-    query = Resource.query.filter_by(public=True)
+    name = request.form.get('name')
+    email = request.form.get('email')
+    im = request.form.get('im')
+    query = Resource.query#.all()#filter_by(name=name)
     pagination = Pagination(query, 10, page, 'search_results')
     if pagination.page > 1 and not pagination.entries:
         raise NotFound()
