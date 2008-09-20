@@ -33,13 +33,21 @@ def index(request):
     return render_template('index.html', title="Home")
 
 @expose('/search_results/', defaults={'page': 1})
-@expose('/search_results/<int:page>')
+@expose('/search_results/<int:page>/')
 def search_results(request, page):
     """Show search results."""
-    name = request.form.get('name')
-    email = request.form.get('email')
-    im = request.form.get('im')
-    query = Resource.query#.all()#filter_by(name=name)
+    name = request.values.get('name')
+    #if not name:
+    #    return redirect('/')
+    
+    email = request.values.get('email')
+    im = request.values.get('im')
+    query = Resource.query.filter(Resource.name.like('%' + name + '%'))
+    if email:
+        query = query.filter(Resource.email.like('%' + email + '%'))
+    if im:
+        query = query.filter(Resource.im.like('%' + im + '%'))
+    query.order_by(Resource.name)
     pagination = Pagination(query, 10, page, 'search_results')
     if pagination.page > 1 and not pagination.entries:
         raise NotFound()
@@ -56,7 +64,8 @@ def edit(request, rid):
         name = request.form.get('name')
         x = request.form.get('x')
         y = request.form.get('y')
-        if not name or not x or not y:
+        check = request.form.get('check')
+        if not name or not x or not y or check != 'IM':
             raise BadRequest()
         resource.name = name
         resource.email = request.form.get('email')
@@ -74,7 +83,8 @@ def add(request):
         name = request.form.get('name')
         x = request.form.get('x')
         y = request.form.get('y')
-        if not name or not x or not y:
+        check = request.form.get('check')
+        if not name or not x or not y or check != 'IM':
             raise BadRequest()
         resource = Resource(name,
                             request.form.get('email'),

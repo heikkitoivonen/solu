@@ -7,4 +7,7 @@ TODO
 - Unicode
 - internationalization
 - use module_directory for Mako to speed it up
+- tests
 - resizeable map
+- multiple maps
+...
