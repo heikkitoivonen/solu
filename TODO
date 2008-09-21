@@ -4,6 +4,7 @@ TODO
 - Fix XSRF vulnerabilities
 - Audit and test for XSS issues
 - How to give parameters to application and let views and templates use them
+- Unicode
 - internationalization
 - use module_directory for Mako to speed it up
 - tests
