@@ -48,7 +48,8 @@ def search_results(request, page):
     if im:
         query = query.filter(Resource.im.like('%' + im + '%'))
     query.order_by(Resource.name)
-    pagination = Pagination(query, 10, page, 'search_results')
+    pagination = Pagination(query, 10, page, 'search_results',
+                            name=name, email=email, im=im)
     if pagination.page > 1 and not pagination.entries:
         raise NotFound()
     return render_template('search_results.html', pagination=pagination,
@@ -65,7 +66,7 @@ def edit(request, rid):
         x = request.form.get('x')
         y = request.form.get('y')
         check = request.form.get('check')
-        if not name or not x or not y or check != 'IM':
+        if not name or not x or not y or check != '3':
             raise BadRequest()
         resource.name = name
         resource.email = request.form.get('email')
@@ -84,7 +85,7 @@ def add(request):
         x = request.form.get('x')
         y = request.form.get('y')
         check = request.form.get('check')
-        if not name or not x or not y or check != 'IM':
+        if not name or not x or not y or check != '3':
             raise BadRequest()
         resource = Resource(name,
                             request.form.get('email'),
