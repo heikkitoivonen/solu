@@ -7,29 +7,10 @@
 
 <form action="" method="post">
 
-<p class="mandatory">
-<label for="name">Name:</label>
-<input type="text" name="name" size="50" maxsize="255" value="${resource.name|h}"></input>
-</p>
-
-<p>
-<label for="email">Email:</label>
-<input type="text" name="email" size="50" maxsize="255" value="${resource.email|h}"></input>
-</p>
-
-<p><label for="im">IM:</label>
-<input type="text" name="im" size="50" maxsize="255" value="${resource.im|h}"></input>
-</p>
-
-<p class="mandatory">
-<label for="check">Name of field above:</label>
-<input type="text" name="check" size="4" maxsize="255"></input>
-</p>
-
 <input id="x" name="x" type="hidden" value="${resource.x}" />
 <input id="y" name="y" type="hidden" value="${resource.y}" />
 
-<%include file="/map.html" />
+<%include file="/editable_fields.html" />
 
 <input type="submit"></input>
 
