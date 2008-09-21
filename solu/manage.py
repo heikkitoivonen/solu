@@ -67,12 +67,23 @@ def demo():
     Resource(u'Grunt Ten', u'g10@example.com', u'', 550, 400)
     Resource(u'Grunt Eleven', u'g11@example.com', u'', 600, 400)
     utils.session.commit()
-    
+
+def cleardb():
+    """Clear the database, for example after trying the demo."""
+    # XXX How could I just drop the whole database or all tables?
+    from solu import utils
+    from solu.models import resource_table
+    make_app()
+    delete = resource_table.delete()
+    utils.session.execute(delete)
+    utils.session.commit()
+
 def run_app():
     action_runserver = script.make_runserver(make_app, use_reloader=True)
     action_shell = script.make_shell(make_shell)
     action_deploy = deploy 
     action_demo = demo 
+    action_cleardb = cleardb 
         
     script.run()
 
