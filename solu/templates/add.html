@@ -45,8 +45,8 @@ $(document).ready(function() {
 
 $("#crosshair").draggable({containment: $("#map"),
 	                       stop: function(event, ui) {
-    $("#x").attr("value", event.pageX - $("#map").attr("offsetLeft"));
-    $("#y").attr("value", event.pageY - $("#map").attr("offsetTop"));
+    $("#x").attr("value", $("#crosshair").attr("offsetLeft") - $("#map").attr("offsetLeft") + 32);
+    $("#y").attr("value", $("#crosshair").attr("offsetTop") - $("#map").attr("offsetTop") + 32);
 }  
 });
 
