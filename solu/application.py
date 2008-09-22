@@ -41,7 +41,8 @@ class Solu(object):
                                              convert_unicode=True)
         self.dispatch = SharedDataMiddleware(self.dispatch,
                                              {
-                                              '/static':  STATIC_PATH
+                                              '/static':  STATIC_PATH,
+                                              '/favicon.ico': os.path.join(STATIC_PATH, 'favicon.ico')
                                              })
 
 

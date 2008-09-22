@@ -1,11 +1,12 @@
 TODO
 ====
 
-- Fix XSRF vulnerabilities
+- Fix XSRF vulnerabilities (or at least make this harder) by adding
+  random token value for forms which is checked in form handler
 - Audit and test for XSS issues
 - How to give parameters to application and let views and templates use them
-- Unicode
-- internationalization
+- Test Unicode
+- internationalization and localization
 - use module_directory for Mako to speed it up
 - tests
 - resizeable map
