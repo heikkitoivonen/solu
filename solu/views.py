@@ -47,7 +47,7 @@ def search_results(request, page):
         query = query.filter(Resource.email.like('%' + email + '%'))
     if im:
         query = query.filter(Resource.im.like('%' + im + '%'))
-    query.order_by(Resource.name)
+    query = query.order_by(Resource.name)
     pagination = Pagination(query, 10, page, 'search_results',
                             name=name, email=email, im=im)
     if pagination.page > 1 and not pagination.entries:
