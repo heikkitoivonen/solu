@@ -11,4 +11,5 @@ TODO
 - tests
 - resizeable map
 - multiple maps
+- Instead of numbers for resource, let people assign short slugs for URLs
 ...

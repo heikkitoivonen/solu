@@ -66,7 +66,7 @@ def edit(request, rid):
         x = request.form.get('x')
         y = request.form.get('y')
         check = request.form.get('check')
-        if not name or not x or not y or check != '3':
+        if not name or not x or not y or check != resource.name:
             raise BadRequest()
         resource.name = name
         resource.email = request.form.get('email')
