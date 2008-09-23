@@ -43,15 +43,19 @@
 <script type="text/javascript">
 $(document).ready(function() {
 
-$("#crosshair").animate({top: ${resource.y-632},
-                         left: ${resource.x-32}},
-                        1000);
+var x = $("#x");
+var y = $("#y");
+var crosshair = $("#crosshair");
+var map = $("#map");
 
+crosshair.animate({top: ${resource.y-632},
+                   left: ${resource.x-32}},
+                  1000);
 
-$("#crosshair").draggable({containment: $("#map"),
-                           stop: function(event, ui) {
-    $("#x").attr("value", $("#crosshair").attr("offsetLeft") - $("#map").attr("offsetLeft") + 32);
-    $("#y").attr("value", $("#crosshair").attr("offsetTop") - $("#map").attr("offsetTop") + 32);
+crosshair.draggable({containment: map,
+                     stop: function(event, ui) {
+    x.attr("value", crosshair.attr("offsetLeft") - map.attr("offsetLeft") + 32);
+    y.attr("value", crosshair.attr("offsetTop") - map.attr("offsetTop") + 32);
 }  
 });
 
