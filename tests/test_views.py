@@ -1,4 +1,4 @@
-import unittest, os, shutil
+import unittest, os
 
 from werkzeug import Client, BaseResponse, Headers
 
