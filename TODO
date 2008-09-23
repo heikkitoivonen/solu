@@ -8,8 +8,8 @@ TODO
 - Test Unicode
 - internationalization and localization
 - use module_directory for Mako to speed it up
-- tests
+- more tests
 - resizeable map
 - multiple maps
-- Instead of numbers for resource, let people assign short slugs for URLs
+- Instead of numbers for resource, let people assign slugs for URLs
 ...

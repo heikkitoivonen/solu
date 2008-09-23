@@ -36,22 +36,24 @@ def index(request):
 @expose('/search_results/<int:page>/')
 def search_results(request, page):
     """Show search results."""
-    name = request.values.get('name')
-    #if not name:
-    #    return redirect('/')
-    
+    name = request.values.get('name')    
     email = request.values.get('email')
     im = request.values.get('im')
-    query = Resource.query.filter(Resource.name.like('%' + name + '%'))
+    
+    query = Resource.query
+    if name:
+        query = query.filter(Resource.name.like('%' + name + '%'))
     if email:
         query = query.filter(Resource.email.like('%' + email + '%'))
     if im:
         query = query.filter(Resource.im.like('%' + im + '%'))
     query = query.order_by(Resource.name)
+    
     pagination = Pagination(query, 10, page, 'search_results',
                             name=name, email=email, im=im)
     if pagination.page > 1 and not pagination.entries:
         raise NotFound()
+    
     return render_template('search_results.html', pagination=pagination,
                            title="Search Results")
 
@@ -71,7 +73,7 @@ def edit(request, rid):
         resource.name = name
         resource.email = request.form.get('email')
         resource.im = request.form.get('im')
-        resource.x = int(x, 10)
+        resource.x = int(x, 10) # XXX add range check above
         resource.y = int(y, 10)
         session.commit()
         return redirect(url_for('show', rid=resource.resource_id))
@@ -90,7 +92,7 @@ def add(request):
         resource = Resource(name,
                             request.form.get('email'),
                             request.form.get('im'),
-                            int(x, 10),
+                            int(x, 10),  # XXX add range check above
                             int(y, 10)
         )
         session.commit()

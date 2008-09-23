@@ -1,0 +1,72 @@
+import unittest, os, shutil
+
+from werkzeug import Client, BaseResponse, Headers
+
+from solu.application import Solu
+from solu import manage, models, utils
+
+
+class SoluTest(unittest.TestCase):
+    def setUp(self):
+        tests_dir = os.path.abspath(os.path.dirname(__file__))
+        inifile = os.path.join(tests_dir, 'deploy.ini')
+        app = Solu(inifile)
+        app.init_database()
+        manage.generate_demo_data()
+        self.client = Client(app, BaseResponse)
+        
+    def tearDown(self):
+        # XXX how to just delete the db?
+        delete = models.resource_table.delete()
+        utils.session.execute(delete)
+        utils.session.commit()
+        
+    def test_index(self):
+        resp = self.client.get('/')
+        self.assertEquals(resp.status_code, 200)
+        self.assertEquals(resp.headers, Headers([('Content-Type', 'text/html; charset=utf-8')]))
+        self.assertTrue('Solu: Home' in resp.data)
+
+    def test_search_results(self):
+        resp = self.client.get('/search_results')
+        self.assertEquals(resp.status_code, 301)
+
+        resp = self.client.get('/search_results/')
+        self.assertEquals(resp.status_code, 200)
+        
+        resp = self.client.get('/search_results/?name=')
+        self.assertEquals(resp.status_code, 200)
+        self.assertEquals(resp.headers, Headers([('Content-Type', 'text/html; charset=utf-8')]))
+        self.assertTrue('Solu: Search Results' in resp.data)
+        self.assertTrue('Grunt Seven' in resp.data)
+
+        resp = self.client.get('/search_results/2/')
+        self.assertEquals(resp.status_code, 200)
+        self.assertTrue('Printer 1.2.3.4' in resp.data)
+        
+        resp = self.client.get('/search_results/3/')
+        self.assertEquals(resp.status_code, 404)
+
+    def test_add(self):
+        resp = self.client.get('/add')
+        self.assertEquals(resp.status_code, 200)
+        self.assertTrue('Solu: Add' in resp.data)
+
+        self.assertRaises(ValueError, self.client.post,
+                          '/add', data={'name': 'Foobar',
+                                        'check': '3',
+                                        'x': 'not a number',
+                                        'y': 'yahaha'})
+
+        resp = self.client.post('/add', data={'name': 'Foobar',
+                                              'check': '3',
+                                              'x': '101',
+                                              'y': '202'})
+        self.assertEquals(resp.status_code, 302)
+        self.assertTrue('show/15' in resp.data) # XXX can we follow redirect?
+        
+        resp = self.client.get('/show/15')
+        self.assertEquals(resp.status_code, 200)
+        self.assertTrue('Solu: Show Foobar' in resp.data)
+        self.assertTrue('top: -430' in resp.data)
+        self.assertTrue('left: 69' in resp.data)

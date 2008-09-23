@@ -47,11 +47,9 @@ def deploy(dburi='sqlite:///solu.db', mapfile='static/samplemap.png',
     
     make_app().init_database()
 
-def demo():
-    """Insert some resources into the db for demonstration purposes."""
+def generate_demo_data():
     from solu import utils
     from solu.models import Resource
-    make_app()
     Resource(u'John Doe', u'john@example.com', u'', 100, 100)
     Resource(u'Jane Doe', u'jane@example.com', u'j_example_com', 200, 200)
     Resource(u'Printer 1.2.3.4', u'', u'', 300, 300)
@@ -68,9 +66,14 @@ def demo():
     Resource(u'Grunt Eleven', u'g11@example.com', u'', 600, 400)
     utils.session.commit()
 
+def demodb():
+    """Insert some resources into the db for demonstration purposes."""
+    make_app()
+    generate_demo_data()
+
 def cleardb():
     """Clear the database, for example after trying the demo."""
-    # XXX How could I just drop the whole database or all tables?
+    # XXX How could I just delete everything in the database?
     from solu import utils
     from solu.models import resource_table
     make_app()
@@ -82,7 +85,7 @@ def run_app():
     action_runserver = script.make_runserver(make_app, use_reloader=True)
     action_shell = script.make_shell(make_shell)
     action_deploy = deploy 
-    action_demo = demo 
+    action_demo = demodb 
     action_cleardb = cleardb 
         
     script.run()
