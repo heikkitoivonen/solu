@@ -1,3 +1,5 @@
+# -*- coding: utf-8 -*-
+
 import unittest, os
 
 from werkzeug import Client, BaseResponse, Headers
@@ -80,6 +82,28 @@ class SoluTest(unittest.TestCase):
         self.assertTrue('Solu: Show Foobar' in resp.data)
         self.assertTrue('top: -430' in resp.data)
         self.assertTrue('left: 69' in resp.data)
+
+        # make sure we can deal with apostrophes
+        resp = self.client.post('/add', data={'name': "John O'Neill",
+                                              'check': '3',
+                                              'x': '101',
+                                              'y': '202'})
+        self.assertEquals(resp.status_code, 302)
+        self.assertTrue('show/16' in resp.data) # XXX can we follow redirect?
+        resp = self.client.get('/show/16')
+        self.assertEquals(resp.status_code, 200)
+        self.assertTrue("Solu: Show John O'Neill" in resp.data)
+
+        # and non-ascii
+        resp = self.client.post('/add', data={'name': "首页",
+                                              'check': '3',
+                                              'x': '101',
+                                              'y': '202'})
+        self.assertEquals(resp.status_code, 302)
+        self.assertTrue('show/17' in resp.data) # XXX can we follow redirect?
+        resp = self.client.get('/show/17')
+        self.assertEquals(resp.status_code, 200)
+        self.assertTrue("Solu: Show 首页" in resp.data)
 
     def test_show(self):
         resp = self.client.get('/show')
