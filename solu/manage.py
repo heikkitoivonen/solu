@@ -85,7 +85,7 @@ def run_app():
     action_runserver = script.make_runserver(make_app, use_reloader=True)
     action_shell = script.make_shell(make_shell)
     action_deploy = deploy 
-    action_demo = demodb 
+    action_demodb = demodb 
     action_cleardb = cleardb 
         
     script.run()

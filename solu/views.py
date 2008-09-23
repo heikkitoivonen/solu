@@ -70,11 +70,19 @@ def edit(request, rid):
         check = request.form.get('check')
         if not name or not x or not y or check != resource.name:
             raise BadRequest()
+        try:
+            x = int(x, 10)
+            y = int(y, 10)
+        except ValueError:
+            raise BadRequest()
+        if not (0 < x < 800) or not (0 < y < 600):
+            raise BadRequest()
+
         resource.name = name
         resource.email = request.form.get('email')
         resource.im = request.form.get('im')
-        resource.x = int(x, 10) # XXX add range check above
-        resource.y = int(y, 10)
+        resource.x = x
+        resource.y = y
         session.commit()
         return redirect(url_for('show', rid=resource.resource_id))
     return render_template('edit.html', resource=resource, title="Edit")
@@ -89,11 +97,19 @@ def add(request):
         check = request.form.get('check')
         if not name or not x or not y or check != '3':
             raise BadRequest()
+        try:
+            x = int(x, 10)
+            y = int(y, 10)
+        except ValueError:
+            raise BadRequest()
+        if not (0 < x < 800) or not (0 < y < 600):
+            raise BadRequest()
+
         resource = Resource(name,
                             request.form.get('email'),
                             request.form.get('im'),
-                            int(x, 10),  # XXX add range check above
-                            int(y, 10)
+                            x,
+                            y
         )
         session.commit()
         return redirect(url_for('show', rid=resource.resource_id))
@@ -114,7 +130,7 @@ def delete(request, rid):
     if not resource:
         raise NotFound()
     if request.method == 'POST':
-        if request.form.get('name') != resource.name:
+        if request.form.get('check') != resource.name:
             raise BadRequest()
         session.delete(resource)
         session.commit()

@@ -52,11 +52,21 @@ class SoluTest(unittest.TestCase):
         self.assertEquals(resp.status_code, 200)
         self.assertTrue('Solu: Add' in resp.data)
 
-        self.assertRaises(ValueError, self.client.post,
-                          '/add', data={'name': 'Foobar',
-                                        'check': '3',
-                                        'x': 'not a number',
-                                        'y': 'yahaha'})
+        resp = self.client.post('/add', data={'name': 'Foobar',
+                                              'check': '3',
+                                              'x': 'not a number',
+                                              'y': 'yaha'})
+        self.assertEquals(resp.status_code, 400)
+        resp = self.client.post('/add', data={'name': 'Foobar',
+                                              'check': '3',
+                                              'x': '-1',
+                                              'y': '100000000000000000000'})
+        self.assertEquals(resp.status_code, 400)
+        resp = self.client.post('/add', data={'name': 'Foobar',
+                                              'check': '2',
+                                              'x': '50',
+                                              'y': '50'})
+        self.assertEquals(resp.status_code, 400)
 
         resp = self.client.post('/add', data={'name': 'Foobar',
                                               'check': '3',
@@ -70,3 +80,55 @@ class SoluTest(unittest.TestCase):
         self.assertTrue('Solu: Show Foobar' in resp.data)
         self.assertTrue('top: -430' in resp.data)
         self.assertTrue('left: 69' in resp.data)
+
+    def test_show(self):
+        resp = self.client.get('/show')
+        self.assertEquals(resp.status_code, 404)
+
+        resp = self.client.get('/show/1')
+        self.assertEquals(resp.status_code, 200)
+        self.assertTrue('Solu: Show John Doe' in resp.data)
+        self.assertTrue('top: -532' in resp.data)
+        self.assertTrue('left: 68' in resp.data)
+
+    def test_edit(self):
+        resp = self.client.get('/edit')
+        self.assertEquals(resp.status_code, 404)
+
+        resp = self.client.get('/edit/1')
+        self.assertEquals(resp.status_code, 200)
+        self.assertTrue('Solu: Edit John Doe' in resp.data)
+        
+        resp = self.client.post('/edit/1', data={'name': 'Able Abe',
+                                              'check': 'Foo',
+                                              'x': '101',
+                                              'y': '202'})
+        self.assertEquals(resp.status_code, 400)
+
+        resp = self.client.post('/edit/1', data={'name': 'Able Abe',
+                                              'check': 'John Doe',
+                                              'x': '101',
+                                              'y': '202'})
+        self.assertEquals(resp.status_code, 302)
+        self.assertTrue('show/1' in resp.data) # XXX can we follow redirect?
+
+        resp = self.client.get('/show/1')
+        self.assertEquals(resp.status_code, 200)
+        self.assertTrue('Solu: Show Able Abe' in resp.data)
+
+    def test_delete(self):
+        resp = self.client.get('/delete')
+        self.assertEquals(resp.status_code, 404)
+
+        resp = self.client.get('/delete/1')
+        self.assertEquals(resp.status_code, 200)
+        self.assertTrue('Solu: Delete John Doe' in resp.data)
+        
+        resp = self.client.post('/delete/1', data={'check': 'Foo'})
+        self.assertEquals(resp.status_code, 400)
+
+        resp = self.client.post('/delete/1', data={'check': 'John Doe'})
+        self.assertEquals(resp.status_code, 302) # XXX can we follow redirect?
+
+        resp = self.client.get('/show/1')
+        self.assertEquals(resp.status_code, 404)
