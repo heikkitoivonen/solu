@@ -52,7 +52,15 @@ class Solu(object):
     def dispatch(self, environ, start_response):
         local.application = self
         request = Request(environ)
-        local.url_adapter = adapter = url_map.bind_to_environ(environ)
+        
+        # Get rid of the script name that would appear in FastCGI installations
+        # Modified from the Pylons sample
+        env = {}
+        for k,v in request.environ.items():
+            env[k]=v
+        env['SCRIPT_NAME'] = ''
+
+        local.url_adapter = adapter = url_map.bind_to_environ(env)
         try:
             endpoint, values = adapter.match()
             handler = getattr(views, endpoint)
