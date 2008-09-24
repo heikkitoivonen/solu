@@ -50,13 +50,19 @@ INSTALL
 - (OR if you don't have setuptools installed, download the sources and then:
   python setup.py install)
 
+DEMO
+----
+
+- solu deploy
+- solu demodb
+- solu runserver localhost 8080
+
 DEPLOY
 ------
 
-- Create an image file of the office layout (map), for example map.png and
-  put it in the <solu install location>/static directory
 - Create the database and write settings to ini file:
-  solu deploy --url="sqlite:///solu.db" --map=static/map.png
+  solu deploy --url="sqlite:///solu.db" --data="./data"
+- Copy your office map file into ./data/map.png file
 - Either serve with Werkzeug's webserver, for example:
   solu runserver localhost 8080
 - Or create a WSGI configuration file that gets invoked with your favorite

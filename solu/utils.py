@@ -36,7 +36,8 @@ metadata = MetaData()
 session = scoped_session(lambda: create_session(application.database_engine,
                          transactional=True), local_manager.get_ident)
 
-url_map = Map([Rule('/static/<file>', endpoint='static', build_only=True)])
+url_map = Map([Rule('/static/<file>', endpoint='static', build_only=True),
+               Rule('/maps/<file>', endpoint='maps', build_only=True)])
 def expose(rule, **kw):
     def decorate(f):
         kw['endpoint'] = f.__name__
@@ -56,8 +57,13 @@ STATIC_PATH = path.join(root_path, 'static')
 
 # create a mako template loader for that folder and set the default input
 # encoding to utf-8
-template_lookup = TemplateLookup(directories=[path.join(root_path, 'templates')],
-                                 input_encoding='utf-8')
+template_lookup = None
+def install_template_lookup(module_directory=None):
+    # XXX Is this safe?
+    global template_lookup
+    template_lookup = TemplateLookup(directories=[path.join(root_path, 'templates')],
+                                     module_directory=module_directory,
+                                     input_encoding='utf-8')
 
 def render_template(template, **context):
     context['url_for'] = url_for

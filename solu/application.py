@@ -27,7 +27,8 @@ from sqlalchemy import create_engine
 from werkzeug import Request, ClosingIterator, SharedDataMiddleware
 from werkzeug.exceptions import HTTPException
 
-from solu.utils import session, metadata, local, local_manager, url_map, STATIC_PATH
+from solu.utils import (session, metadata, local, local_manager, url_map,
+                        install_template_lookup, STATIC_PATH)
 from solu import views
 import solu.models
 
@@ -39,10 +40,18 @@ class Solu(object):
         config = ConfigObj(inifile)
         self.database_engine = create_engine(config['dburi'],
                                              convert_unicode=True)
+        datadir = config.get('data', None)
+        if datadir is not None:
+            datadir = os.path.abspath(datadir)
+            install_template_lookup(datadir)
+        else:
+            datadir = STATIC_PATH
+            install_template_lookup()
         self.dispatch = SharedDataMiddleware(self.dispatch,
                                              {
                                               '/static':  STATIC_PATH,
-                                              '/favicon.ico': os.path.join(STATIC_PATH, 'favicon.ico')
+                                              '/favicon.ico': os.path.join(STATIC_PATH, 'favicon.ico'),
+                                              '/maps': datadir
                                              })
 
 

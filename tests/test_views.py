@@ -156,3 +156,14 @@ class SoluTest(unittest.TestCase):
 
         resp = self.client.get('/show/1')
         self.assertEquals(resp.status_code, 404)
+
+    def test_static(self):
+        resp = self.client.get('/favicon.ico')
+        self.assertEquals(resp.status_code, 200)
+
+        resp = self.client.get('/maps/map.png')
+        self.assertEquals(resp.status_code, 200)
+
+        resp = self.client.get('/static/crosshair.png')
+        self.assertEquals(resp.status_code, 200)
+        
