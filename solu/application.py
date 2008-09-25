@@ -42,8 +42,8 @@ class Solu(object):
                                              convert_unicode=True)
         datadir = config.get('data', None)
         if datadir is not None:
-            datadir = os.path.abspath(datadir)
-            install_template_lookup(datadir)
+            datadir = os.path.join(os.path.abspath(datadir), 'maps')
+            install_template_lookup(os.path.join(datadir, 'templates'))
         else:
             datadir = STATIC_PATH
             install_template_lookup()
