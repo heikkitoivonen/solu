@@ -11,4 +11,5 @@ TODO
 - multiple maps
 - instead of BadRequest, give user-friendly error pages
 - Instead of numbers for resource, let people assign slugs for URLs
+- how to make /static and /maps return NotPermitted (when no file specified?)
 ...

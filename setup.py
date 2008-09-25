@@ -22,61 +22,15 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
+import os
 
-long_desc = """\
-Solu
-====
-
-Solu is a simple web application meant for making it easy to
-find colleagues, meeting rooms and other resources in an office. It has a self
-service model without any authentication or permission checks, where anyone
-can find and update any resource's information. 
-
-The name "Solu" comes from  "Self-service Office Locator and Updater". It
-is also a word in the Finnish language and means "cell" (biology).
-
-BUILD
------
-
-- make sure you update the version number in setup.py and
-  solu/__init__.py
-- python setup.py bdist_egg
-- remember to edit setup.cfg as needed for releases
-
-INSTALL
--------
-
-- easy_install <path to egg, or svn url, etc>
-- (OR if you don't have setuptools installed, download the sources and then:
-  python setup.py install)
-
-DEMO
-----
-
-- solu deploy
-- solu demodb
-- solu runserver localhost 8080
-
-DEPLOY
-------
-
-- Create the database and write settings to ini file:
-  solu deploy --url="sqlite:///solu.db" --data="./data"
-- Copy your office map file into ./data/map.png file
-- Either serve with Werkzeug's webserver, for example:
-  solu runserver localhost 8080
-- Or create a WSGI configuration file that gets invoked with your favorite
-  WSGI gateway. Sample configuration:
-  from solu.application import Solu
-  application = Solu('/path/to/deploy.ini')
-
-"""
+long_desc = open(os.path.join(os.path.dirname(__file__), "README")).read()
 
 setup_args = {
     "name": "solu",
     "version": "0.1",
     "platforms": ["any"],
-    "description": "Self-service Office Locator and Updater",
+    "description": "Self-service Office resource Locator and Updater",
     "long_description": long_desc,
     "author": "Heikki Toivonen",
     "author_email": "My first name at heikkitoivonen.net",
@@ -96,8 +50,8 @@ setup_args = {
             "solu = solu.manage:run_app",
         ]
     },
-    "install_requires": ["Werkzeug == 0.3.1", "Mako == 0.2.2",
-                         "SQLAlchemy == 0.4.5", "ConfigObj >= 4.4.0"],
+    "install_requires": ["Werkzeug >= 0.3.1", "Mako >= 0.2.2",
+                         "SQLAlchemy >= 0.4.5", "ConfigObj >= 4.4.0"],
 }
 
 import ez_setup
