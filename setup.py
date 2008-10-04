@@ -23,8 +23,13 @@ setup_args = {
     "classifiers": [
         "Development Status :: 3 - Alpha",
         "License :: OSI Approved :: Open Software License 3.0",
+        "License :: OSI Approved :: MIT License",
+        "License :: OSI Approved :: GNU General Public License (GPL)",
         "Operating System :: OS Independent",
         "Programming Language :: Python",
+        "Programming Language :: JavaScript",
+        "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+        "Topic :: Office/Business",
     ],
     "zip_safe": False,
     "include_package_data": True,
