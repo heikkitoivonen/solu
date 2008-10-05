@@ -22,7 +22,7 @@ setup_args = {
     "packages": ["solu"],
     "classifiers": [
         "Development Status :: 3 - Alpha",
-        "License :: OSI Approved :: Open Software License 3.0",
+        #"License :: OSI Approved :: Open Software License 3.0",
         "License :: OSI Approved :: MIT License",
         "License :: OSI Approved :: GNU General Public License (GPL)",
         "Operating System :: OS Independent",
