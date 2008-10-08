@@ -16,6 +16,9 @@ local = Local()
 local_manager = LocalManager([local])
 application = local('application')
 
+def get_app():
+    return getattr(local, 'application')
+
 metadata = MetaData()
 session = scoped_session(lambda: create_session(application.database_engine,
                          transactional=True), local_manager.get_ident)
