@@ -11,7 +11,7 @@ long_desc = open(os.path.join(os.path.dirname(__file__), "README")).read()
 
 setup_args = {
     "name": "solu",
-    "version": "0.1",
+    "version": "0.2",
     "platforms": ["any"],
     "description": "Self-service Office resource Locator and Updater",
     "long_description": long_desc,
