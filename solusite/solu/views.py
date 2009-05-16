@@ -1,3 +1,9 @@
+#
+# The Open Software License 3.0
+#
+# Copyright (c) 2009 Heikki Toivonen <My first name at heikkitoivonen.net>
+#
+
 from django.shortcuts import render_to_response, get_object_or_404
 from django.http import HttpResponse
 

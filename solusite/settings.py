@@ -1,4 +1,9 @@
 # Django settings for solusite project.
+#
+# The Open Software License 3.0
+#
+# Copyright (c) 2009 Heikki Toivonen <My first name at heikkitoivonen.net>
+#
 
 # Relative paths as explained here:
 # http://morethanseven.net/2009/02/11/django-settings-tip-setting-relative-paths/

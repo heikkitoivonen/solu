@@ -1,4 +1,10 @@
 #!/usr/bin/env python
+#
+# The Open Software License 3.0
+#
+# Copyright (c) 2009 Heikki Toivonen <My first name at heikkitoivonen.net>
+#
+
 from django.core.management import execute_manager
 try:
     import settings # Assumed to be in the same directory.

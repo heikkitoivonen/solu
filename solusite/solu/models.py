@@ -1,3 +1,9 @@
+#
+# The Open Software License 3.0
+#
+# Copyright (c) 2009 Heikki Toivonen <My first name at heikkitoivonen.net>
+#
+
 from django.db import models
 
 class Map(models.Model):
