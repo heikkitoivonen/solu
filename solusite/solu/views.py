@@ -1,0 +1,28 @@
+from django.shortcuts import render_to_response, get_object_or_404
+from django.http import HttpResponse
+
+from solusite.solu.models import Resource
+
+def index(request):
+    return render_to_response('solu/index.html', {'title': 'Home'})
+
+def add(request):
+    return render_to_response('solu/add.html', {'title': 'Add'})
+
+def show(request, solu_id):
+    r = get_object_or_404(Resource, pk=solu_id)
+    return render_to_response('solu/show.html', {'resource': r,
+                                                 'title': 'Show'})
+
+def edit(request, solu_id):
+    r = get_object_or_404(Resource, pk=solu_id)
+    return render_to_response('solu/show.html', {'resource': r,
+                                                 'title': 'Edit'})
+
+def delete(request, solu_id):
+    r = get_object_or_404(Resource, pk=solu_id)
+    return render_to_response('solu/show.html', {'resource': r,
+                                                 'title': 'Delete'})
+
+def search_results(request):
+    pass
