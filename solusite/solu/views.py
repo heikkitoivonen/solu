@@ -7,13 +7,14 @@
 from django.shortcuts import render_to_response, get_object_or_404
 from django.http import HttpResponse
 
-from solusite.solu.models import Resource
+from solusite.solu.models import Resource, Map
 
 def index(request):
     return render_to_response('solu/index.html', {'title': 'Home'})
 
 def add(request):
-    return render_to_response('solu/add.html', {'title': 'Add'})
+    return render_to_response('solu/add.html', {'title': 'Add',
+                                                'maps': Map.objects.all()})
 
 def show(request, solu_id):
     r = get_object_or_404(Resource, pk=solu_id)

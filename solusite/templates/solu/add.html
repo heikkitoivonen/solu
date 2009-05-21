@@ -36,8 +36,17 @@
 <input id="x" name="x" type="hidden" value="32" />
 <input id="y" name="y" type="hidden" value="32" />
 
+<p class="mandatory">Select Map:
+<select id="mapselect">
+{% for map in maps %}
+<option value="{{ map.pk }}">{{ map.name }}</option>
+{% endfor %}
+</select>
+</p>
+
 <div class="mandatory">
 <p>Move the crosshair to the correct location:</p>
+<noscript><p>Javascript required for map selection!</p></noscript>
 {% include "solu/map.html" %}
 </div>
 
@@ -64,6 +73,21 @@ crosshair.draggable({containment: map,
 }  
 });
 
+// Map keys to URLs
+var maps = {
+{% for map in maps %}
+"{{map.pk}}": "{{map.image.url}}",
+{% endfor %}		
+}
+
+// Display the initially selected map
+var mapselect = $("#mapselect");
+map.attr('src', maps[mapselect.val()]);
+
+// Set up listener to change map
+mapselect.change( function() {
+    map.attr('src', maps[mapselect.val()]);
+})
 });
 </script>
 

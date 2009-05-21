@@ -8,6 +8,7 @@ from django.db import models
 
 class Map(models.Model):
     image = models.ImageField(upload_to='maps')
+    name = models.CharField(max_length=200)
 
 class Resource(models.Model):
     name = models.CharField(max_length=200)
