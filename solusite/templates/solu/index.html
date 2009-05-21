@@ -19,7 +19,7 @@ can find and update any resource's information.</p>
 <p>Type in some search terms to filter results. For example, "Doe" (without
 the quotes) matches John Doe and Jane Doe. Empty fields are not used.</p>
 
-<form action="${url_for('search_results')}" method="GET">
+<form action="{% url solu.views.search_results %}" method="GET">
 
 <p>
 <label for="name">Name:</label>

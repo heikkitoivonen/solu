@@ -22,13 +22,14 @@ def show(request, solu_id):
 
 def edit(request, solu_id):
     r = get_object_or_404(Resource, pk=solu_id)
-    return render_to_response('solu/show.html', {'resource': r,
+    return render_to_response('solu/edit.html', {'resource': r,
                                                  'title': 'Edit'})
 
 def delete(request, solu_id):
     r = get_object_or_404(Resource, pk=solu_id)
-    return render_to_response('solu/show.html', {'resource': r,
+    return render_to_response('solu/delete.html', {'resource': r,
                                                  'title': 'Delete'})
 
 def search_results(request):
-    pass
+    return render_to_response('solu/show.html', {'resource': None,
+                                                 'title': 'Search Results'})

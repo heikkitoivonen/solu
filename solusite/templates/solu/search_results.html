@@ -10,7 +10,7 @@
   <ul>
 % if pagination.entries:
 % for resource in pagination.entries:
-    <li><a href="${url_for('show', rid=resource.resource_id)}">${resource.name}</a> &lt;${resource.email}> IM: ${resource.im}</li>
+    <li><a href="{% url solu.views.show solu_id=resource.pk %}">${resource.name}</a> &lt;${resource.email}> IM: ${resource.im}</li>
 % endfor
 % else:
     <li>Nothing found</li>
@@ -32,6 +32,6 @@
   </div>
 
 <p>
-Didn't find what you were looking for? Please <a href="${url_for('add')}">add</a>
+Didn't find what you were looking for? Please <a href="{% url solu.views.add %}">add</a>
 it.
 </p>

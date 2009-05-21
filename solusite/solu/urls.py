@@ -16,5 +16,5 @@ urlpatterns = patterns('solusite.solu.views',
     (r'^show/(?P<solu_id>\d+)$', 'show'),
     (r'^edit/(?P<solu_id>\d+)$', 'edit'),
     (r'^delete/(?P<solu_id>\d+)$', 'delete'),
-    #(r'^search_results$', 'search_results'),
+    (r'^search_results$', 'search_results'),
 )

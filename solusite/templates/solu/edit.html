@@ -60,7 +60,7 @@ var crosshair = $("#crosshair");
 var map = $("#map");
 
 crosshair.animate({top: {{ resource.y|add:"-632" }},
-                   left: {{ resource.x|add:"-32" }},
+                   left: {{ resource.x|add:"-32" }}},
                   1000);
 
 crosshair.draggable({containment: map,
