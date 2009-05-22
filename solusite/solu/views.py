@@ -99,9 +99,9 @@ def delete(request, solu_id):
                                                    'title': 'Delete'})
 
 def search_results(request):
-    name = request.GET['name']    
-    email = request.GET['email']
-    im = request.GET['im']
+    name = request.GET.get('name')    
+    email = request.GET.get('email')
+    im = request.GET.get('im')
     
     query = Resource.objects
     if name:
