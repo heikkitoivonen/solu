@@ -50,7 +50,8 @@ def add(request):
 def show(request, solu_id):
     r = get_object_or_404(Resource, pk=solu_id)
     return render_to_response('solu/show.html', {'resource': r,
-                                                 'title': 'Show'})
+                                                 'title': 'Show',
+                                                 'subtitle': r.name})
 
 def edit(request, solu_id):
     r = get_object_or_404(Resource, pk=solu_id)    
@@ -82,7 +83,8 @@ def edit(request, solu_id):
         return HttpResponseRedirect(reverse('solusite.solu.views.show', args=(r.pk,)))
 
     return render_to_response('solu/edit.html', {'resource': r,
-                                                 'title': 'Edit'})
+                                                 'title': 'Edit',
+                                                 'subtitle': r.name})
 
 def delete(request, solu_id):
     r = get_object_or_404(Resource, pk=solu_id)
@@ -96,7 +98,8 @@ def delete(request, solu_id):
         return HttpResponseRedirect(reverse('solusite.solu.views.index'))
 
     return render_to_response('solu/delete.html', {'resource': r,
-                                                   'title': 'Delete'})
+                                                   'title': 'Delete',
+                                                   'subtitle': r.name})
 
 def search_results(request):
     name = request.GET.get('name')    
