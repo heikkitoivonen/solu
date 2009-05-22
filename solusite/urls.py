@@ -11,8 +11,14 @@ from django.contrib import admin
 admin.autodiscover()
 
 urlpatterns = patterns('',
-    (r'^$', include('solusite.solu.urls')),
-    (r'^solu/', include('solusite.solu.urls')),
+    (r'^$', 'solusite.solu.views.index'),
+    (r'^add/$', 'solusite.solu.views.add'),
+    (r'^show/(?P<solu_id>\d+)$', 'solusite.solu.views.show'),
+    (r'^edit/(?P<solu_id>\d+)$', 'solusite.solu.views.edit'),
+    (r'^delete/(?P<solu_id>\d+)$', 'solusite.solu.views.delete'),
+    (r'^search_results$', 'solusite.solu.views.search_results'),
+
+    #(r'^solu/', include('solusite.solu.urls')),
 
     # Uncomment the admin/doc line below and add 'django.contrib.admindocs' 
     # to INSTALLED_APPS to enable admin documentation:
