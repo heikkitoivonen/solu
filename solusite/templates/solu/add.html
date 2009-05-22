@@ -37,7 +37,7 @@
 <input id="y" name="y" type="hidden" value="32" />
 
 <p class="mandatory">Select Map:
-<select id="mapselect">
+<select id="mapselect" name="mapselect">
 {% for map in maps %}
 <option value="{{ map.pk }}">{{ map.name }}</option>
 {% endfor %}
