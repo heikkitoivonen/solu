@@ -7,6 +7,7 @@
 from django.shortcuts import render_to_response, get_object_or_404
 from django.http import HttpResponse, HttpResponseBadRequest, HttpResponseRedirect
 from django.core.urlresolvers import reverse
+from django.core.paginator import Paginator, InvalidPage, EmptyPage
 
 from solusite.solu.models import Resource, Map
 
@@ -95,7 +96,7 @@ def delete(request, solu_id):
         return HttpResponseRedirect(reverse('solusite.solu.views.index'))
 
     return render_to_response('solu/delete.html', {'resource': r,
-                                                 'title': 'Delete'})
+                                                   'title': 'Delete'})
 
 def search_results(request):
     name = request.GET['name']    
@@ -111,10 +112,25 @@ def search_results(request):
         query = query.filter(im__icontains=im)
     query = query.order_by('name')
     
-    pagination = Pagination(query, 10, page, 'search_results',
-                            name=name, email=email, im=im)
-    if pagination.page > 1 and not pagination.entries:
-        raise NotFound()
+    paginator = Paginator(query, 10)
     
-    return render_to_response('solu/show.html', {'resource': None,
-                                                 'title': 'Search Results'})
+    try:
+        page = int(request.GET.get('page', '1'))
+    except ValueError:
+        page = 1
+
+    try:
+        resources = paginator.page(page)
+    except (EmptyPage, InvalidPage):
+        resources = paginator.page(paginator.num_pages)
+
+    params = request.GET.copy()
+    try:
+        del params['page'] # Take out page since the template adds it back
+    except KeyError:
+        pass
+
+    return render_to_response('solu/search_results.html',
+                              {'resources': resources,
+                               'params': params.urlencode(), 
+                               'title': 'Search Results'})
