@@ -8,13 +8,11 @@
 {% endcomment %}
 
 {% block body %}
+<div class="user">
 <p>Solu is a web application meant for making it easy to
 find colleagues, meeting rooms and other resources in an office. It has a self
 service model without any authentication or permission checks, where anyone
 can find and update any resource's information.</p> 
-
-<fieldset>
-<legend>Find</legend>
 
 <p>Type in some search terms to filter results. For example, "Doe" (without
 the quotes) matches John Doe and Jane Doe. Empty fields are not used.</p>
@@ -35,9 +33,9 @@ the quotes) matches John Doe and Jane Doe. Empty fields are not used.</p>
 <input type="text" name="im" size="50" maxsize="255"></input>
 </p>
 
-<input type="submit" value="Find"></input>
+<input style="width:100%;" class="button" type="submit" value="Find"></input>
 
 </form>
 
-</fieldset>
+</div>
 {% endblock body %}

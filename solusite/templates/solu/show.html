@@ -9,16 +9,28 @@
 
 {% block body %}
 
+<div class="user">
+
+<div class="usercontrol">
+
+<div class="userinfo">
 <p>Name: {{ resource.name }}</p>
 <p>Email: {{ resource.email }}</p>
 <p>IM: {{ resource.im }}</p>
+</div>
+
+<div class="controlbuttons">
+<p>
+<a class="button" href="{% url solu.views.edit solu_id=resource.pk %}">Edit</a>
+<a class="button" href="{% url solu.views.delete solu_id=resource.pk %}">Delete</a>
+</p>
+</div>
+
+</div>
 
 {% include "solu/map.html" %}
 
-<p>
-<a href="{% url solu.views.edit solu_id=resource.pk %}">Edit</a>
-<a href="{% url solu.views.delete solu_id=resource.pk %}">Delete</a>
-</p>
+</div>
 
 <script type="text/javascript">
 $(document).ready(function() {

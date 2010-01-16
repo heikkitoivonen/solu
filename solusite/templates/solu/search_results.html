@@ -8,6 +8,7 @@
 {% endcomment %}
 {% block body %}
 
+<div class="user">
   <ul>
 {% if resources.object_list %}
 {% for resource in resources.object_list %}
@@ -40,4 +41,6 @@
 Didn't find what you were looking for? Please <a href="{% url solu.views.add %}">add</a>
 it.
 </p>
+<a class="button" href="{% url solu.views.add %}">add</a>
+</div>
 {% endblock body %}

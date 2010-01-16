@@ -9,11 +9,13 @@
 
 {% block body %}
 
-<fieldset>
-<legend>Edit</legend>
+<div class="user">
 
 <form action="" method="post">
 
+<div class="usercontrol">
+
+<div class="userinfo">
 <p class="mandatory">
 <label for="name">Name:</label>
 <input type="text" name="name" size="50" maxsize="255" value="{{ resource.name }}"></input>
@@ -32,18 +34,22 @@
 <label for="check">Old name for confirmation:</label>
 <input type="text" name="check" size="50" maxsize="255"></input>
 </p>
+</div>
+
+<div class="controlbuttons">
+<input class="button" type="submit" Value="Edit"></input>
+</div>
 
 <input id="x" name="x" type="hidden" value="{{ resource.x }}" />
 <input id="y" name="y" type="hidden" value="{{ resource.y }}" />
 
-<div class="mandatory">
+<div class="mandatory" style="clear:both;">
 <p>Move the crosshair to the correct location:</p>
 {% include "solu/map.html" %}
 </div>
 
-<input type="submit" Value="Edit"></input>
-
 </form>
+</div>
 
 </fieldset>
 

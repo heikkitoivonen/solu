@@ -9,11 +9,13 @@
 
 {% block body %}
 
-<fieldset>
-<legend>Delete</legend>
+<div class="user">
 
 <form action="" method="post">
 
+<div class="usercontrol">
+
+<div class="userinfo">
 <p>Name: {{ resource.name }}</p>
 <p>Email: {{ resource.email }}</p>
 <p>IM: {{ resource.im }}</p>
@@ -22,14 +24,17 @@
 <label for="check">Enter name above for confirmation:</label>
 <input type="text" name="check" size="50" maxsize="255"></input>
 </p>
+</div>
+
+<div class="controlbuttons">
+<input class="button" type="submit" value="Delete"></input>
+</div>
+</div>
 
 {% include "solu/map.html" %}
 
-<input type="submit" value="Delete"></input>
-
 </form>
-
-</fieldset>
+</div>
 
 <script type="text/javascript">
 $(document).ready(function() {
